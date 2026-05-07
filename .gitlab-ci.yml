@@ -1,0 +1,16 @@
+stages:
+  - test
+
+python-tests:
+  stage: test
+  image: python:3.11
+  script:
+    - python -m venv venv
+    - . venv/bin/activate
+    - pip install --upgrade pip
+    - pip install -r backend/requirements.txt
+    - pip install -r requirements-dev.txt
+    - pytest --cov=backend --cov-report=term-missing
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
